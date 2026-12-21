@@ -9,6 +9,33 @@
   ],
   "productos": [
     {
+      "id": "flor-con-fotos",
+      "titulo": "Flor con fotos",
+      "categoria": "Amor",
+      "precio": 10,
+      "tecnologias": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "resumen": "Una flor animada que se abre y muestra tus fotos favoritas.",
+      "imagen": "/img/flor-con-fotos.png",
+      "color": "#ff7ac6",
+      "archivo": "flor-con-fotos.zip",
+      "queHace": [
+        "Muestra una flor animada que se abre al tocarla.",
+        "Cada pétalo muestra una foto con un mensaje.",
+        "Funciona en celular y computadora."
+      ],
+      "comoFunciona": "Todo está en index.html, style.css y script.js. No necesita internet ni instalar nada: se abre con doble clic.",
+      "comoEditar": [
+        "Reemplaza las fotos de la carpeta img/ por las tuyas, con los mismos nombres.",
+        "Cambia los mensajes en index.html.",
+        "Ajusta los colores en style.css."
+      ],
+      "incluye": "Código completo y guía."
+    },
+    {
       "id": "ejemplo-cumple",
       "demo": true,
       "titulo": "Tarjeta de cumpleaños animada",
