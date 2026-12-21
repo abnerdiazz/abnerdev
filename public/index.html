@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>abnerdev · Códigos listos para regalar y editar</title>
 <meta name="description" content="Códigos web en HTML, CSS y JavaScript para cumpleaños, amor, aniversarios y más. Compra, descarga y edítalos a tu manera.">
-<meta name="theme-color" content="#0e0b16"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#c9d5fb"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css"></head><body>
 <div id="nav"></div>
@@ -14,14 +14,15 @@
  <section class="sec" id="codigos"><h2>Códigos</h2><p class="sub">Toca uno para ver todo lo que hace y cómo editarlo.</p>
  <div class="chips" id="chips"></div><div class="grid" id="grid"></div></section>
  <section class="sec" id="como"><h2>¿Cómo funciona?</h2><p class="sub">Tres pasos, sin complicarte.</p>
- <div class="steps"><div class="step"><b>1</b><h3>Elige</h3><p>Mira la vista previa, lo que hace y cómo se edita.</p></div>
- <div class="step"><b>2</b><h3>Paga con PayPal</h3><p>Con tu cuenta PayPal o con tarjeta. Es seguro.</p></div>
- <div class="step"><b>3</b><h3>Descarga y edita</h3><p>Al terminar el pago se descarga el .zip solo. Ábrelo y cambia lo que quieras.</p></div></div></section>
+ <div class="steps"><div class="step"><div class="stepcat"></div><b>1</b><h3>Elige</h3><p>Mira la vista previa, lo que hace y cómo se edita.</p></div>
+ <div class="step"><div class="stepcat"></div><b>2</b><h3>Paga con PayPal</h3><p>Con tu cuenta PayPal o con tarjeta. Es seguro.</p></div>
+ <div class="step"><div class="stepcat"></div><b>3</b><h3>Descarga y edita</h3><p>Al terminar el pago aparece tu botón de descarga. Abre el .zip y cambia lo que quieras.</p></div></div></section>
 </main>
 <div id="foot"></div>
 <script src="/app.js"></script>
 <script>
 $('#cat-big').outerHTML=BIG_CAT;
+['n','h','x'].forEach((e,k)=>document.querySelectorAll('.stepcat')[k].innerHTML=catHead(e));
 AB.ready.then(()=>{
   const qs=new URLSearchParams(location.search);let cat=qs.get('cat')||'';
   const chips=$('#chips'),grid=$('#grid');
@@ -29,7 +30,7 @@ AB.ready.then(()=>{
     const cats=['',...AB.cats];
     chips.innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${esc(c)}">${c||'Todos'}</button>`).join('');
     const list=AB.prods.filter(p=>!cat||p.categoria===cat);
-    grid.innerHTML=list.length?list.map(AB.card).join(''):`<div class="vacio" style="grid-column:1/-1">${AB.error?'No se pudieron cargar los códigos. Intenta de nuevo.':'Aún no hay códigos en esta categoría 🐱'}</div>`;
+    grid.innerHTML=list.length?list.map(AB.card).join(''):`<div class="vacio" style="grid-column:1/-1">${AB.error?'No se pudieron cargar los códigos. Intenta de nuevo.':catHead('l')+'<span>Aún no hay códigos en esta categoría 🐱</span>'}</div>`;
     chips.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;history.replaceState(null,'',cat?'?cat='+encodeURIComponent(cat):location.pathname);draw()});
   }
   draw();
