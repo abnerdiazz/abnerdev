@@ -1,0 +1,58 @@
+ABNERDEV · Guía rápida
+======================
+
+CÓMO ES
+Tienda de códigos con tema de gatito oscuro. Pago con PayPal; al pagar, el .zip se
+descarga solo. El precio se toma del servidor (nadie puede cambiarlo desde el navegador)
+y los .zip NO son públicos: solo se entregan si PayPal confirma el pago completo.
+
+CARPETAS
+  public/            la página (lo que ve la gente)
+  netlify/functions/ el servidor (PayPal y descargas)
+  datos/productos.json   TUS CÓDIGOS (aquí editas todo)
+  datos/sitio.json       tu teléfono/WhatsApp/correo
+  datos/archivos/        aquí van tus .zip (privados)
+
+1) SUBIR A GITHUB
+   Crea un repo nuevo (ej. abnerdev), copia todo esto dentro y:
+       git add .
+       git commit -m "abnerdev: tienda de códigos"
+       git push
+
+2) NETLIFY
+   Add new project > Import from GitHub > tu repo. No cambies nada en build settings.
+   Luego Project configuration > Environment variables:
+       PAYPAL_CLIENT_ID = (Client ID de tu app de PayPal)
+       PAYPAL_SECRET    = (Secret de tu app de PayPal)
+       PAYPAL_ENV       = sandbox   (para PROBAR con dinero falso)
+                          live      (para cobrar de verdad)
+   Después: Deploys > Trigger deploy.
+
+3) PAYPAL
+   developer.paypal.com > Apps & Credentials.
+   - Modo Sandbox: crea una app, copia Client ID y Secret, PAYPAL_ENV=sandbox.
+     Prueba con las cuentas de prueba que PayPal te da (Sandbox > Accounts).
+   - Modo Live: cambia a "Live", crea la app, usa esas llaves y PAYPAL_ENV=live.
+   Necesitas una cuenta PayPal Business con tu banco vinculado para retirar.
+   PayPal cobra comisión por venta: súmala a tu precio si quieres recibir el monto completo.
+   El Secret NUNCA se pega en el código ni se manda por chat: solo en Netlify.
+
+4) AGREGAR UN CÓDIGO
+   a) Pon el .zip en datos/archivos/ (ej. libro-love.zip). Mejor que pese menos de 5 MB.
+   b) Pon la imagen de vista previa en public/img/ (ej. libro-love.jpg).
+   c) Copia un bloque de datos/productos.json y cambia:
+        id (sin espacios), titulo, categoria, precio (número, USD), tecnologias,
+        resumen, imagen ("/img/libro-love.jpg"), archivo ("libro-love.zip"),
+        queHace, comoFunciona, comoEditar, incluye.
+      Quita la línea  "demo": true  (los de ejemplo no se pueden comprar).
+   d) git add . / commit / push.
+   Categorías: se editan en la lista "categorias" de productos.json.
+   Los 4 productos del archivo son EJEMPLOS: bórralos o reemplázalos.
+
+5) CONTACTO
+   En datos/sitio.json pon tu telefono/whatsapp (con código de país, ej. 50370000000)
+   y correo. Si están vacíos, no se muestran.
+
+PRUEBA ANTES DE COBRAR
+   Con PAYPAL_ENV=sandbox haz una compra de prueba y verifica que el .zip baje.
+   Esto no pude probarlo contra PayPal real: la lógica se probó con un PayPal simulado.

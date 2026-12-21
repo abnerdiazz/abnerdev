@@ -1,0 +1,45 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Código · abnerdev</title><meta name="theme-color" content="#0e0b16"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css"></head><body>
+<div id="nav"></div><main class="wrap" id="main"><p class="vacio" style="margin-top:2rem">Cargando…</p></main><div id="foot"></div>
+<script src="/app.js"></script>
+<script>
+AB.ready.then(()=>{
+  const id=new URLSearchParams(location.search).get('p');
+  const p=AB.prods.find(x=>x.id===id),m=$('#main');
+  if(!p){m.innerHTML='<p class="vacio" style="margin-top:2rem">No encontramos ese código. <a href="/" style="color:var(--p)">Volver</a></p>';return}
+  document.title=p.titulo+' · abnerdev';
+  const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  const precio=Number(p.precio).toFixed(2);
+  m.innerHTML=`<div class="crumb"><a href="/">Códigos</a> / <a href="/?cat=${encodeURIComponent(p.categoria)}#codigos">${esc(p.categoria)}</a></div>
+  <div class="prod"><div><div class="prod__img"><img src="${esc(AB.img(p))}" alt="Vista previa de ${esc(p.titulo)}"></div>
+  <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);margin:1.2rem 0 .5rem">${esc(p.titulo)}</h1>
+  <div class="techs">${(p.tecnologias||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><p style="color:var(--mut);margin-top:.8rem">${esc(p.resumen)}</p></div>
+  <aside class="buy"><span class="pill">${esc(p.categoria)}</span><span class="price">$${precio} USD</span>
+  <ul><li>Descarga inmediata (.zip)</li><li>${esc(p.incluye||'Código completo')}</li><li>Edítalo a tu manera</li></ul>
+  <div id="pay"></div><div id="msg"></div></aside></div>
+  <div class="detail"><section><h2>¿Qué hace?</h2><ul>${li(p.queHace)}</ul></section>
+  <section><h2>¿Cómo funciona?</h2><p>${esc(p.comoFunciona)}</p></section>
+  <section><h2>¿Cómo lo edito?</h2><ol>${li(p.comoEditar)}</ol></section></div>`;
+  const msg=(t,k)=>{$('#msg').innerHTML=t?`<div class="msg msg--${k}">${t}</div>`:''};
+  const pay=$('#pay');
+  if(p.demo||!p.disponible){pay.innerHTML='<button class="btn" disabled style="width:100%">Próximamente</button>';msg(p.demo?'Este es un código de ejemplo para mostrar el diseño.':'Este código aún no está a la venta.','info');return}
+  if(!AB.cfg.paypalListo||!AB.cfg.paypalClientId){pay.innerHTML='<button class="btn" disabled style="width:100%">Pago no disponible</button>';msg('El pago se está configurando. Escríbeme y te ayudo.','info');return}
+  const s=document.createElement('script');
+  s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(AB.cfg.paypalClientId)+'&currency=USD&intent=capture';
+  s.onerror=()=>msg('No se pudo cargar PayPal. Revisa tu conexión.','err');
+  s.onload=()=>paypal.Buttons({
+    style:{layout:'vertical',shape:'pill',color:'gold',label:'pay'},
+    createOrder:async()=>{msg('');const d=await api('/crear-orden',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:p.id})});return d.id},
+    onApprove:async(data)=>{msg('Confirmando tu pago…','info');
+      try{const d=await api('/capturar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({orden:data.orderID,id:p.id})});
+        msg(`¡Pago listo! 🎉 Tu descarga empieza sola. Si no, <a href="${d.descarga}" style="text-decoration:underline">toca aquí</a>. Guarda este enlace por si lo necesitas después.`,'ok');
+        location.href=d.descarga}
+      catch(e){msg(esc(e.message)+'. Si ya te cobraron, escríbeme con tu número de orden: '+esc(data.orderID),'err')}},
+    onError:()=>msg('Algo falló con PayPal. No se cobró nada; intenta otra vez.','err'),
+    onCancel:()=>msg('Cancelaste el pago.','info')
+  }).render('#pay');
+  document.head.appendChild(s);
+});
+</script></body></html>

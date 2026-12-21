@@ -1,0 +1,123 @@
+{
+  "categorias": [
+    "Cumpleaños",
+    "Amor",
+    "Aniversario",
+    "Navidad",
+    "Juegos",
+    "Otros"
+  ],
+  "productos": [
+    {
+      "id": "ejemplo-cumple",
+      "demo": true,
+      "titulo": "Tarjeta de cumpleaños animada",
+      "categoria": "Cumpleaños",
+      "precio": 9,
+      "tecnologias": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "resumen": "Una tarjeta web con globos, confeti y una vela que se apaga al soplar.",
+      "imagen": "",
+      "color": "#ff7ac6",
+      "archivo": "",
+      "queHace": [
+        "Muestra un mensaje de cumpleaños personalizado con animaciones.",
+        "La persona toca la vela y se lanza confeti.",
+        "Funciona en celular y computadora."
+      ],
+      "comoFunciona": "Todo está en tres archivos: index.html (estructura), style.css (diseño y animaciones) y script.js (confeti y lógica de la vela). No necesita internet ni instalar nada: se abre con doble clic.",
+      "comoEditar": [
+        "Abre script.js y cambia el nombre y el mensaje en las primeras líneas.",
+        "En style.css cambia los colores en :root.",
+        "Reemplaza las imágenes de la carpeta img/ por las tuyas."
+      ],
+      "incluye": "Carpeta con todos los archivos y una guía corta."
+    },
+    {
+      "id": "ejemplo-amor",
+      "demo": true,
+      "titulo": "Libro interactivo de amor",
+      "categoria": "Amor",
+      "precio": 15,
+      "tecnologias": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "resumen": "Un librito con páginas que se pasan, candado con fecha y carta final.",
+      "imagen": "",
+      "color": "#b57bff",
+      "archivo": "",
+      "queHace": [
+        "Páginas con fotos y textos que se pasan con animación.",
+        "Candado que se abre con una fecha especial.",
+        "Carta final personalizada."
+      ],
+      "comoFunciona": "Cada página es un bloque en index.html. script.js controla el paso de páginas y valida la fecha del candado.",
+      "comoEditar": [
+        "Cambia la fecha del candado en script.js.",
+        "Edita los textos de cada página en index.html.",
+        "Pon tus fotos en img/ con los mismos nombres."
+      ],
+      "incluye": "Código completo, fotos de ejemplo y guía."
+    },
+    {
+      "id": "ejemplo-juego",
+      "demo": true,
+      "titulo": "Juego de pares con tus fotos",
+      "categoria": "Juegos",
+      "precio": 8,
+      "tecnologias": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "resumen": "Memorama de 12 pares con mensaje sorpresa al terminar.",
+      "imagen": "",
+      "color": "#6ee7d8",
+      "archivo": "",
+      "queHace": [
+        "Tablero de cartas que se voltean.",
+        "Cuenta intentos y detecta cuando ganas.",
+        "Mensaje final personalizable."
+      ],
+      "comoFunciona": "script.js baraja las cartas, compara pares y muestra el mensaje final cuando todas están descubiertas.",
+      "comoEditar": [
+        "Reemplaza las 12 imágenes de img/.",
+        "Cambia el mensaje final en index.html.",
+        "Ajusta colores en style.css."
+      ],
+      "incluye": "Código completo y guía."
+    },
+    {
+      "id": "ejemplo-navidad",
+      "demo": true,
+      "titulo": "Felicitación navideña con nieve",
+      "categoria": "Navidad",
+      "precio": 7,
+      "tecnologias": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "resumen": "Nieve cayendo, árbol que brilla y mensaje para quien tú quieras.",
+      "imagen": "",
+      "color": "#ffd166",
+      "archivo": "",
+      "queHace": [
+        "Animación de nieve en canvas.",
+        "Árbol con luces parpadeantes.",
+        "Mensaje con el nombre que elijas."
+      ],
+      "comoFunciona": "Un canvas dibuja la nieve en script.js; las luces son animaciones CSS.",
+      "comoEditar": [
+        "Cambia el nombre y el mensaje en index.html.",
+        "Controla la cantidad de nieve con una variable en script.js."
+      ],
+      "incluye": "Código completo y guía."
+    }
+  ]
+}
