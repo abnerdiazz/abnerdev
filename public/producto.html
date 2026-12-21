@@ -13,7 +13,7 @@ AB.ready.then(()=>{
   const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
   const precio=Number(p.precio).toFixed(2);
   m.innerHTML=`<div class="crumb"><a href="/">Códigos</a> / <a href="/?cat=${encodeURIComponent(p.categoria)}#codigos">${esc(p.categoria)}</a></div>
-  <div class="prod"><div><div class="prod__img"><img src="${esc(AB.img(p))}" alt="Vista previa de ${esc(p.titulo)}"></div>
+  <div class="prod"><div><div class="prod__img">${AB.imgTag(p,'Vista previa de '+p.titulo)}</div>
   <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);margin:1.2rem 0 .5rem">${esc(p.titulo)}</h1>
   <div class="techs">${(p.tecnologias||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><p style="color:var(--mut);margin-top:.8rem">${esc(p.resumen)}</p></div>
   <aside class="buy"><span class="pill">${esc(p.categoria)}</span><span class="price">$${precio} USD</span>
@@ -29,7 +29,7 @@ AB.ready.then(()=>{
   const T=tel();
   function gracias(url,orden){
     const txt=encodeURIComponent('Hola Abner, compré «'+p.titulo+'» (orden '+orden+') y me gustaría que me lo personalices. ¿Cuánto costaría?');
-    pay.innerHTML=`<div class="thanks">${catHead('x').replace('<svg ','<svg class="mini" ')}<h3>¡Gracias por tu compra! 💖</h3><p>Tu pago se confirmó. Descarga tu código cuando quieras:</p>
+    pay.innerHTML=`<div class="thanks">${AB.slot('gracias',catHead('x').replace('<svg ','<svg class="mini" '),'mini')}<h3>¡Gracias por tu compra! 💖</h3><p>Tu pago se confirmó. Descarga tu código cuando quieras:</p>
     <a class="btn" href="${esc(url)}" download>⬇ Descargar mi código (.zip)</a>
     ${T.n?`<p style="margin:1rem 0 0">¿Quieres que lo edite por ti con tus fotos y mensajes? Se cotiza aparte, con un costo extra.</p><a class="btn btn--wa" target="_blank" rel="noopener" href="https://wa.me/${T.n}?text=${txt}">💬 Pedir mi personalización</a>`:''}
     <small>Guarda esta página: el botón de descarga sigue disponible en este dispositivo. N.º de orden: ${esc(orden)}</small></div>`;

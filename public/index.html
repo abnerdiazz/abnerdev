@@ -21,8 +21,8 @@
 <div id="foot"></div>
 <script src="/app.js"></script>
 <script>
-$('#cat-big').outerHTML=BIG_CAT;
-['n','h','x'].forEach((e,k)=>document.querySelectorAll('.stepcat')[k].innerHTML=catHead(e));
+$('#cat-big').outerHTML=AB.slot('hero',BIG_CAT,'hero__cat');
+['n','h','x'].forEach((e,k)=>document.querySelectorAll('.stepcat')[k].innerHTML=AB.slot('paso-'+(k+1),catHead(e)));
 AB.ready.then(()=>{
   const qs=new URLSearchParams(location.search);let cat=qs.get('cat')||'';
   const chips=$('#chips'),grid=$('#grid');
@@ -30,7 +30,7 @@ AB.ready.then(()=>{
     const cats=['',...AB.cats];
     chips.innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${esc(c)}">${c||'Todos'}</button>`).join('');
     const list=AB.prods.filter(p=>!cat||p.categoria===cat);
-    grid.innerHTML=list.length?list.map(AB.card).join(''):`<div class="vacio" style="grid-column:1/-1">${AB.error?'No se pudieron cargar los códigos. Intenta de nuevo.':catHead('l')+'<span>Aún no hay códigos en esta categoría 🐱</span>'}</div>`;
+    grid.innerHTML=list.length?list.map(AB.card).join(''):`<div class="vacio" style="grid-column:1/-1">${AB.error?'No se pudieron cargar los códigos. Intenta de nuevo.':AB.slot('vacio',catHead('l'))+'<span>Aún no hay códigos en esta categoría 🐱</span>'}</div>`;
     chips.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;history.replaceState(null,'',cat?'?cat='+encodeURIComponent(cat):location.pathname);draw()});
   }
   draw();

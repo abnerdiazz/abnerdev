@@ -11,7 +11,11 @@ const CAT_PEEK=`<svg class="foot__peek" viewBox="0 0 120 60" aria-hidden="true">
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(p,o){const r=await fetch('/api'+p,o);const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Error');return d}
-const AB={};
+const AB={FB:{}};
+// espacio para tus imágenes: /img/mascota/<nombre>.png (si no existe, se usa el dibujo por defecto)
+AB.slot=(n,fb,cls='')=>{AB.FB[n]=fb;return `<img class="slot slot--${n} ${cls}" src="/img/mascota/${n}.png" alt="" onerror="AB.fb(this,'${n}')">`};
+AB.fb=(el,n)=>{el.outerHTML=AB.FB[n]};
+AB.imgErr=(el,id)=>{const p=AB.prods.find(x=>x.id===id);el.onerror=null;el.src=AB.gen(p||{})};
 AB.ready=(async()=>{
   try{const [c,p]=await Promise.all([api('/config'),api('/productos')]);AB.cfg=c;AB.cats=p.categorias;AB.prods=p.productos}
   catch(e){AB.cfg={sitio:{nombre:'abnerdev'},paypalListo:false};AB.cats=[];AB.prods=[];AB.error=true}
@@ -20,7 +24,7 @@ AB.ready=(async()=>{
 function tel(){const s=AB.cfg.sitio;const n=(s.whatsapp||s.telefono||'').replace(/\D/g,'');return{n,txt:s.telefono||s.whatsapp||'',wa:n?'https://wa.me/'+n:''}}
 function nav(){
   const t=tel();
-  $('#nav').innerHTML=`<nav class="nav"><div class="wrap"><a class="logo" href="/">${CAT_SVG}<span>abner<b>dev</b></span></a>
+  $('#nav').innerHTML=`<nav class="nav"><div class="wrap"><a class="logo" href="/">${AB.slot('logo',CAT_SVG)}<span>abner<b>dev</b></span></a>
   <button class="burger" aria-label="Menú" id="bg">☰</button>
   <div class="nav__links" id="nl"><a href="/#codigos">Códigos</a>
   <div class="dd"><button type="button">Categorías ▾</button><div class="dd__menu">${AB.cats.map(c=>`<a href="/?cat=${encodeURIComponent(c)}#codigos">${esc(c)}</a>`).join('')}</div></div>
@@ -31,13 +35,14 @@ function nav(){
 }
 function foot(){
   const s=AB.cfg.sitio,t=tel();
-  $('#foot').innerHTML=`<footer class="foot" id="contacto">${CAT_PEEK}<div class="wrap"><div><b style="font-family:Fredoka">abnerdev</b><br>Códigos hechos con cariño 🐾</div><div>${t.n?`<a href="${t.wa}" target="_blank" rel="noopener">WhatsApp: ${esc(t.txt)}</a><br>`:''}${s.email?`<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`:''}${!t.n&&!s.email?'Contacto próximamente':''}</div><div>© ${new Date().getFullYear()} abnerdev</div></div></footer>`;
+  $('#foot').innerHTML=`<footer class="foot" id="contacto">${AB.slot('pie',CAT_PEEK,'foot__peek')}<div class="wrap"><div><b style="font-family:Fredoka">abnerdev</b><br>Códigos hechos con cariño 🐾</div><div>${t.n?`<a href="${t.wa}" target="_blank" rel="noopener">WhatsApp: ${esc(t.txt)}</a><br>`:''}${s.email?`<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`:''}${!t.n&&!s.email?'Contacto próximamente':''}</div><div>© ${new Date().getFullYear()} abnerdev</div></div></footer>`;
 }
 // vista previa: la imagen subida o una ventana de código dibujada
-AB.img=p=>{
-  if(p.imagen)return p.imagen;
+AB.gen=p=>{
   const c=p.color||'#ff4f9b';
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400"><rect width="640" height="400" fill="#c9d5fb"/><rect x="40" y="40" width="560" height="320" rx="18" fill="#ffffff" stroke="${c}" stroke-width="3"/><circle cx="68" cy="66" r="7" fill="#ff5f6d"/><circle cx="92" cy="66" r="7" fill="#ffd166"/><circle cx="116" cy="66" r="7" fill="#3ddc97"/><g fill="${c}" opacity=".85"><rect x="70" y="110" width="190" height="14" rx="7"/><rect x="90" y="140" width="260" height="14" rx="7" opacity=".6"/><rect x="90" y="170" width="150" height="14" rx="7" opacity=".6"/><rect x="70" y="200" width="220" height="14" rx="7"/><rect x="90" y="230" width="180" height="14" rx="7" opacity=".6"/></g><g transform="translate(430 160) scale(2.2)"><path d="M12 30 14 10l14 9h8l14-9 2 20c3 14-8 26-20 26S9 44 12 30z" fill="#0b0813" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="34" r="3.2" fill="#ffd166"/><circle cx="40" cy="34" r="3.2" fill="#ffd166"/><path d="M29 41h6l-3 3z" fill="#ff7ac6"/></g></svg>`;
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 };
-AB.card=p=>`<a class="card" href="/producto.html?p=${encodeURIComponent(p.id)}"><div class="card__img"><img loading="lazy" src="${esc(AB.img(p))}" alt="Vista previa de ${esc(p.titulo)}"><span class="card__tag">${esc(p.categoria)}</span>${p.demo?'<span class="card__demo">Ejemplo</span>':''}</div><div class="card__body"><h3>${esc(p.titulo)}</h3><div class="techs">${(p.tecnologias||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><p>${esc(p.resumen)}</p><div class="card__foot"><span class="price">$${Number(p.precio).toFixed(2).replace(/\.00$/,'')}</span><span class="btn" style="padding:.5rem 1.1rem">Ver código</span></div></div></a>`;
+AB.img=p=>p.imagen||'/img/mascota/card.png';
+AB.imgTag=(p,alt)=>`<img loading="lazy" src="${esc(AB.img(p))}" alt="${esc(alt)}" onerror="AB.imgErr(this,'${esc(p.id)}')">`;
+AB.card=p=>`<a class="card" href="/producto.html?p=${encodeURIComponent(p.id)}"><div class="card__img">${AB.imgTag(p,'Vista previa de '+p.titulo)}<span class="card__tag">${esc(p.categoria)}</span>${p.demo?'<span class="card__demo">Ejemplo</span>':''}</div><div class="card__body"><h3>${esc(p.titulo)}</h3><div class="techs">${(p.tecnologias||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><p>${esc(p.resumen)}</p><div class="card__foot"><span class="price">$${Number(p.precio).toFixed(2).replace(/\.00$/,'')}</span><span class="btn" style="padding:.5rem 1.1rem">Ver código</span></div></div></a>`;
