@@ -109,6 +109,22 @@ export default async (req) => {
       const buf = fs.readFileSync(archivo);
       return new Response(buf, { headers: { 'content-type': 'application/zip', 'content-disposition': `attachment; filename="${path.basename(p.archivo)}"`, 'cache-control': 'private, no-store' } });
     }
+    if (req.method === 'GET' && ruta === '/compartir') {
+      // Página para compartir (WhatsApp, Facebook...): trae la vista previa del código y redirige a la ficha
+      const p = buscar(url.searchParams.get('id') || '');
+      const origen = url.origin;
+      const h = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const img = p && p.imagen ? new URL(p.imagen, origen).href : origen + '/img/og.png';
+      const titulo = p ? `${p.titulo} · abnerdev` : 'abnerdev · Códigos listos para regalar y editar';
+      const desc = p ? `${p.resumen} Precio: $${Number(p.precio).toFixed(2).replace(/\.00$/, '')} USD` : 'Códigos web en HTML, CSS y JavaScript para regalar y editar.';
+      const destino = p ? `/producto.html?p=${encodeURIComponent(p.id)}` : '/';
+      const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${h(titulo)}</title>
+<meta name="description" content="${h(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="abnerdev">
+<meta property="og:title" content="${h(titulo)}"><meta property="og:description" content="${h(desc)}"><meta property="og:image" content="${h(img)}">
+<meta property="og:url" content="${h(origen + url.pathname.replace('/api/compartir', '/c/' + (p ? p.id : '')))}"><meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="refresh" content="0;url=${h(destino)}"></head><body><script>location.replace(${JSON.stringify(destino)})</script><a href="${h(destino)}">Continuar</a></body></html>`;
+      return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
+    }
     return json({ error: 'No encontrado' }, 404);
   } catch (e) {
     return json({ error: e.message || 'Error' }, 500);

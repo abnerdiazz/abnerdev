@@ -1,0 +1,18 @@
+IMAGENES DE LA MASCOTA (puedes cambiarlas por las tuyas)
+=========================================================
+Sube aqui tus imagenes PNG con EXACTAMENTE estos nombres (minusculas, sin espacios).
+Si un archivo no existe, la pagina usa la gatita dibujada por defecto.
+
+logo.png      Logo del menu de arriba (alto ~80 px, fondo transparente; se muestra de 40 px de alto)
+hero.png      Imagen grande de la portada (~700x700 px, fondo transparente)
+paso-1.png    Icono del paso 1 "Elige" (~300x300 px)
+paso-2.png    Icono del paso 2 "Paga con PayPal" (~300x300 px)
+paso-3.png    Icono del paso 3 "Descarga y edita" (~300x300 px)
+gracias.png   Imagen del panel "Gracias por tu compra" (~300x300 px)
+vacio.png     Imagen cuando no hay codigos en una categoria (~300x300 px)
+pie.png       Gatita que se asoma en el pie de pagina (~450x240 px, fondo transparente)
+cuadrito.png  Imagen PEQUENA que sale en la esquina de la vista previa de los codigos que no tienen imagen
+              propia (PNG con fondo transparente, cuadrada, ~200x200 px; se muestra de ~64-90 px)
+
+Consejos: PNG con fondo transparente, cada uno de menos de 300 KB. Despues: git add . / commit / push.
+Usa solo imagenes tuyas o con licencia para uso comercial.
