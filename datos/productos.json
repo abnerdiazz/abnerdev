@@ -20,6 +20,7 @@
       ],
       "resumen": "Una flor animada que se abre y muestra tus fotos favoritas.",
       "imagen": "/img/flor-con-fotos.png",
+      "gif": "/img/flor-con-fotos.gif",
       "color": "#ff7ac6",
       "archivo": "flor-con-fotos.zip",
       "queHace": [
