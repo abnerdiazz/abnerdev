@@ -1,0 +1,44 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>abnerdev · Códigos listos para regalar y editar</title>
+<meta name="description" content="Códigos web en HTML, CSS y JavaScript para cumpleaños, amor, aniversarios y más. Compra, descarga y edítalos a tu manera.">
+<meta name="theme-color" content="#c9d5fb"><link rel="canonical" href="https://imabnerdev.netlify.app/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="abnerdev"><meta property="og:locale" content="es_LA">
+<meta property="og:title" content="abnerdev · Códigos listos para regalar y editar"><meta property="og:description" content="Códigos web en HTML, CSS y JavaScript para cumpleaños, amor, aniversarios y más. Compra, descarga y edítalos a tu manera.">
+<meta property="og:image" content="https://imabnerdev.netlify.app/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://imabnerdev.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/img/icono.png"><link rel="icon" type="image/png" sizes="512x512" href="/img/icono.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css"></head><body>
+<div id="nav"></div>
+<main class="wrap">
+ <section class="hero"><div><span class="pill">🐾 Hecho a mano · HTML, CSS y JavaScript</span>
+ <h1>Regalos web que <em>enamoran</em>, listos para editar</h1>
+ <p>Elige un código, págalo con PayPal y descárgalo al instante. Cámbiale nombres, fotos y mensajes y hazlo tuyo.</p>
+ <div class="hero__cta"><a class="btn" href="#codigos">Ver códigos</a><a class="btn btn--ghost" href="#como">¿Cómo funciona?</a></div></div>
+ <div id="cat-big"></div></section>
+ <section class="sec" id="codigos"><h2>Códigos</h2><p class="sub">Toca uno para ver todo lo que hace y cómo editarlo.</p>
+ <div class="chips" id="chips"></div><div class="grid" id="grid"></div></section>
+ <section class="sec" id="como"><h2>¿Cómo funciona?</h2><p class="sub">Tres pasos, sin complicarte.</p>
+ <div class="steps"><div class="step"><div class="stepcat"></div><b>1</b><h3>Elige</h3><p>Mira la vista previa, lo que hace y cómo se edita.</p></div>
+ <div class="step"><div class="stepcat"></div><b>2</b><h3>Paga con PayPal</h3><p>Con tu cuenta PayPal o con tarjeta. Es seguro.</p></div>
+ <div class="step"><div class="stepcat"></div><b>3</b><h3>Descarga y edita</h3><p>Al terminar el pago aparece tu botón de descarga. Abre el .zip y cambia lo que quieras.</p></div></div></section>
+</main>
+<div id="foot"></div>
+<script src="/app.js"></script>
+<script>
+$('#cat-big').outerHTML=AB.slot('hero',BIG_CAT,'hero__cat');
+['n','h','x'].forEach((e,k)=>document.querySelectorAll('.stepcat')[k].innerHTML=AB.slot('paso-'+(k+1),catHead(e)));
+AB.ready.then(()=>{
+  const qs=new URLSearchParams(location.search);let cat=qs.get('cat')||'';
+  const chips=$('#chips'),grid=$('#grid');
+  function draw(){
+    const cats=['',...AB.cats];
+    chips.innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${esc(c)}">${c||'Todos'}</button>`).join('');
+    const list=AB.prods.filter(p=>!cat||p.categoria===cat);
+    grid.innerHTML=list.length?list.map(AB.card).join(''):`<div class="vacio" style="grid-column:1/-1">${AB.error?'No se pudieron cargar los códigos. Intenta de nuevo.':AB.slot('vacio',catHead('l'))+'<span>Aún no hay códigos en esta categoría 🐱</span>'}</div>`;
+    chips.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;history.replaceState(null,'',cat?'?cat='+encodeURIComponent(cat):location.pathname);draw()});
+  }
+  draw();
+});
+</script></body></html>

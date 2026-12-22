@@ -1,0 +1,61 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Código · abnerdev</title><meta name="theme-color" content="#c9d5fb"><meta property="og:type" content="website"><meta property="og:site_name" content="abnerdev"><meta property="og:locale" content="es_LA">
+<meta property="og:title" content="abnerdev · Códigos listos para regalar y editar"><meta property="og:description" content="Códigos web en HTML, CSS y JavaScript para cumpleaños, amor, aniversarios y más. Compra, descarga y edítalos a tu manera.">
+<meta property="og:image" content="https://imabnerdev.netlify.app/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/img/icono.png"><link rel="icon" type="image/png" sizes="512x512" href="/img/icono.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css"></head><body>
+<div id="nav"></div><main class="wrap" id="main"><p class="vacio" style="margin-top:2rem">Cargando…</p></main><div id="foot"></div>
+<script src="/app.js"></script>
+<script>
+AB.ready.then(()=>{
+  const id=new URLSearchParams(location.search).get('p');
+  const p=AB.prods.find(x=>x.id===id),m=$('#main');
+  if(!p){m.innerHTML='<p class="vacio" style="margin-top:2rem">No encontramos ese código. <a href="/" style="color:var(--p)">Volver</a></p>';return}
+  document.title=p.titulo+' · abnerdev';
+  const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  const precio=Number(p.precio).toFixed(2);
+  m.innerHTML=`<div class="crumb"><a href="/">Códigos</a> / <a href="/?cat=${encodeURIComponent(p.categoria)}#codigos">${esc(p.categoria)}</a></div>
+  <div class="prod"><div><div class="prod__img">${p.gif?`<img src="${esc(p.gif)}" alt="Vista previa animada de ${esc(p.titulo)}" onerror="AB.imgErr(this,'${esc(p.id)}')">`:AB.imgTag(p,'Vista previa de '+p.titulo)}</div>
+  <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);margin:1.2rem 0 .5rem">${esc(p.titulo)}</h1>
+  <div class="techs">${(p.tecnologias||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><p style="color:var(--mut);margin-top:.8rem">${esc(p.resumen)}</p></div>
+  <aside class="buy"><span class="pill">${esc(p.categoria)}</span><span class="price">$${precio} USD</span>
+  <ul><li>Descarga inmediata (.zip)</li><li>${esc(p.incluye||'Código completo')}</li><li>Edítalo a tu manera</li></ul>
+  <div id="pay"></div><div id="msg"></div><button type="button" class="btn btn--ghost" id="share" style="width:100%;margin-top:.8rem">🔗 Copiar enlace para compartir</button></aside></div>
+  <div class="detail"><section><h2>¿Qué hace?</h2><ul>${li(p.queHace)}</ul></section>
+  <section><h2>¿Cómo funciona?</h2><p>${esc(p.comoFunciona)}</p></section>
+  <section><h2>¿Cómo lo edito?</h2><ol>${li(p.comoEditar)}</ol></section></div>`;
+  $('#share').onclick=async function(){const u=location.origin+'/c/'+encodeURIComponent(p.id);try{await navigator.clipboard.writeText(u);this.textContent='✅ ¡Enlace copiado!'}catch(e){prompt('Copia este enlace:',u)}setTimeout(()=>this.textContent='🔗 Copiar enlace para compartir',2500)};
+  const msg=(t,k)=>{$('#msg').innerHTML=t?`<div class="msg msg--${k}">${t}</div>`:''};
+  const pay=$('#pay');
+  if(p.demo||!p.disponible){pay.innerHTML='<button class="btn" disabled style="width:100%">Próximamente</button>';msg(p.demo?'Este es un código de ejemplo para mostrar el diseño.':'Este código aún no está a la venta.','info');return}
+  if(!AB.cfg.paypalListo||!AB.cfg.paypalClientId){pay.innerHTML='<button class="btn" disabled style="width:100%">Pago no disponible</button>';msg('El pago se está configurando. Escríbeme y te ayudo.','info');return}
+  const T=tel();
+  function gracias(url,orden){
+    const txt=encodeURIComponent('Hola Abner, compré «'+p.titulo+'» (orden '+orden+') y me gustaría que me lo personalices. ¿Cuánto costaría?');
+    pay.innerHTML=`<div class="thanks">${AB.slot('gracias',catHead('x').replace('<svg ','<svg class="mini" '),'mini')}<h3>¡Gracias por tu compra! 💖</h3><p>Tu pago se confirmó. Descarga tu código cuando quieras:</p>
+    <a class="btn" href="${esc(url)}" download>⬇ Descargar mi código (.zip)</a>
+    ${T.n?`<p style="margin:1rem 0 0">¿Quieres que lo edite por ti con tus fotos y mensajes? Se cotiza aparte, con un costo extra.</p><a class="btn btn--wa" target="_blank" rel="noopener" href="https://wa.me/${T.n}?text=${txt}">💬 Pedir mi personalización</a>`:''}
+    <small>Guarda esta página: el botón de descarga sigue disponible en este dispositivo. N.º de orden: ${esc(orden)}</small></div>`;
+    msg('');
+  }
+  try{const g=JSON.parse(localStorage.getItem('compra:'+p.id)||'null');if(g&&g.d)gracias(g.d,g.o)}catch(e){}
+  const s=document.createElement('script');
+  s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(AB.cfg.paypalClientId)+'&currency=USD&intent=capture';
+  s.onerror=()=>msg('No se pudo cargar PayPal. Revisa tu conexión.','err');
+  if(!$('.thanks'))document.head.appendChild(s);
+  s.onload=()=>paypal.Buttons({
+    style:{layout:'vertical',shape:'pill',color:'gold',label:'pay'},
+    createOrder:async()=>{msg('');const d=await api('/crear-orden',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:p.id})});return d.id},
+    onApprove:async(data)=>{msg('Confirmando tu pago…','info');
+      try{const d=await api('/capturar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({orden:data.orderID,id:p.id})});
+        try{localStorage.setItem('compra:'+p.id,JSON.stringify({o:data.orderID,d:d.descarga}))}catch(e){}
+        gracias(d.descarga,data.orderID)}
+      catch(e){msg(esc(e.message)+'. Si ya te cobraron, escríbeme con tu número de orden: '+esc(data.orderID),'err')}},
+    onError:()=>msg('Algo falló con PayPal. No se cobró nada; intenta otra vez.','err'),
+    onCancel:()=>msg('Cancelaste el pago.','info')
+  }).render('#pay');
+});
+</script></body></html>

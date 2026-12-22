@@ -1,0 +1,11 @@
+[build]
+  publish = "public"
+
+[functions]
+  directory = "netlify/functions"
+  included_files = ["datos/**"]
+
+[[redirects]]
+  from = "/c/*"
+  to = "/api/compartir?id=:splat"
+  status = 200
